@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "template": "marketday",
+  "brand": "Marketday",
+  "category": "commerce",
+  "accent": "#365d43",
+  "source": "https://opc-harness.com/skills/marketday/"
+}

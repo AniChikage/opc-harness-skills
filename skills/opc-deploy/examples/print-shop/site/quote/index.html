@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your postcard quote · Alder Row Printshop</title>
+  <link rel="stylesheet" href="/assets/press.css">
+</head>
+<body>
+  <main class="simple-page">
+    <p class="eyebrow">Alder Row Printshop</p>
+    <h1>Your postcard quote</h1>
+    <p id="quote-total"></p>
+    <p>4 × 6 in. Double-sided color on 16 pt uncoated stock. Studio collection included.</p>
+    <a class="quote-link" href="/prints/postcards/pricing/">Back to pricing</a>
+  </main>
+  <script>
+    const quantities = new Map([['100', 38], ['250', 74], ['500', 118]]);
+    const quantity = new URLSearchParams(location.search).get('quantity');
+    document.getElementById('quote-total').textContent = quantities.has(quantity)
+      ? quantity + ' postcards for $' + quantities.get(quantity)
+      : 'Choose a quantity on the pricing page.';
+  </script>
+</body>
+</html>

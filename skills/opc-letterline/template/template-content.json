@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "template": "letterline",
+  "profile": "brief",
+  "sections": [
+    "introduction",
+    "experience",
+    "capabilities",
+    "examples",
+    "workflow",
+    "access",
+    "faq",
+    "next-step",
+    "footer"
+  ],
+  "pages": [
+    "index.html",
+    "about.html",
+    "contact.html",
+    "privacy.html",
+    "terms.html"
+  ],
+  "action": "Try the preview",
+  "output": "A project brief through the linked workspace"
+}

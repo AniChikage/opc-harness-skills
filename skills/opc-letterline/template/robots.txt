@@ -1,0 +1,4 @@
+# opc:seo
+User-agent: *
+Disallow:
+# /opc:seo
