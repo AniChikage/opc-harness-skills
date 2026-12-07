@@ -1,8 +1,20 @@
 # OPC Harness Skills
 
-10 个可用于 Codex 和 Claude Code 的免费 Skill。8 个网站模板都带有可编辑的 HTML、CSS、JavaScript 和本地预览工具。另外两个 Skill 可以检查部署后的页面和资源，以及商店公开政策与实际承诺是否一致。
+10 个免费 Agent Skills。用常用的 Codex、Claude Code、Pi 等 Agent，把已经能跑的 Web 应用发到公网。刚起步也可以从 8 个可编辑的网站模板里选一个。[安装器支持的 Agent](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
 
 [opc-harness.com](https://opc-harness.com) · [English](README.md)
+
+## 让现有应用上线
+
+```sh
+npx skills add AniChikage/opc-harness-skills --skill opc-deploy
+```
+
+在项目目录打开你平时用的 Agent。
+
+> 用 opc-deploy 帮我把这个应用上线。先跑通本地预览，再跟我确认托管平台和正式域名。
+
+Agent 会检查项目和本地预览，带你部署到 Cloudflare 或 Vercel，再验收公网地址。预览默认带 `noindex`。确认正式 HTTPS 域名后，流程会补齐页面标题、描述、规范网址、抓取规则和面向公开页面的站点地图。[首次上线指南](skills/opc-deploy/references/first-run.md)
 
 ## 先试试 Atlas
 
@@ -42,7 +54,7 @@ node scripts/site.mjs preview
 
 | 上线工具 | 在对应 Skill 目录中运行示例 |
 | --- | --- |
-| [网站部署](skills/opc-deploy/) | 运行 `node examples/print-shop/replay.mjs`，识别返回 HTTP 200 却展示了错误页面或样式的预览。 |
+| [网站部署](skills/opc-deploy/) | 生成预览和正式产物，配置基础 SEO，再检查实际页面和静态资源。 |
 | [商店政策核对](skills/opc-legal-compliance/) | 运行 `python3 scripts/review.py --lang zh`，生成示例商店的价格、续订、退款与联系方式核对报告。 |
 
 安装其他 Skill 时，把安装命令里的 `opc-atlas` 换成对应目录名即可。手动安装时，将整个 Skill 目录放入项目的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。每个 Skill 都附有中英文快速上手说明。

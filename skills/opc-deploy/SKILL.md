@@ -1,6 +1,6 @@
 ---
 name: opc-deploy
-description: Take a local website from a folder on your computer to a verified live HTTPS URL and custom domain on Cloudflare Workers/Pages or Vercel, with beginner-friendly step-by-step guidance, local preview first, safe secrets and post-deploy verification.
+description: Launch a web app on Cloudflare Workers/Pages or Vercel. Start with a local noindex preview, prepare basic SEO for the confirmed HTTPS domain, and verify the live pages and assets.
 ---
 
 # Put a Website Online (Cloudflare or Vercel)
@@ -27,27 +27,29 @@ Reuse the owner's existing host, account and project when already configured. Ot
    - Ensure `.gitignore` ignores `.dev.vars`, `.env`, `.env.local`, `.wrangler/`, and `.vercel/`.
    - Reuse existing account IDs, database IDs, and project links—never create duplicate databases or overwrite working production config on retries.
 
-2. **Build & verify locally before touching any cloud account**
-   - Run the project build (`npm run build` or equivalent) and start the normal local preview (`npx wrangler dev`, `npm run dev`, or static preview).
+2. **Build and verify locally before touching any cloud account**
+   - Run the project build (`npm run build` or equivalent) and apply [the default launch SEO](references/basic-seo.md). Serve the static candidate from `scripts/prepare-site.mjs`, or configure the app through its framework APIs and start its normal preview. Both local and hosted previews get `noindex` and omit the public sitemap.
    - Run `node scripts/check-preview.mjs <LOCAL_ORIGIN> <INNER_ROUTE> "<EXPECTED_TEXT>" <CSS_OR_JS_PATH>` to prove an inner route does not silently fall back to the homepage and static assets return real MIME types (`text/css`, `text/javascript`), not `text/html`.
+   - Run `node scripts/check-seo.mjs <LOCAL_PAGE_URL>` to verify the preview indexing settings.
    - For Cloudflare Workers, run `npx wrangler deploy --dry-run` to validate bundling and bindings locally.
    - For database-backed apps, test local migrations (`npx wrangler d1 migrations apply DB --local` or Prisma/Drizzle local check) and exercise the core login/API flow.
 
-3. **Pause for explicit owner approval before uploading**
-   - Report: (a) local preview URL and what passed, (b) selected host and target environment (Preview vs Production), (c) required secrets/bindings, and (d) payment/data mode (free, test, or live).
+3. **Confirm the deployment target with the owner**
+   - Show the working preview, selected host and environment, and anything the owner needs to connect. Include the relevant payment or data mode. Confirm the HTTPS origin the owner wants to publish before preparing a public candidate.
    - Wait for explicit owner confirmation before running `wrangler deploy`, `vercel deploy`, or `vercel --prod`. Never infer production deployment approval from a request to "build" or "check".
 
 4. **Guide one-time host setup (only what is missing)**
    - **Login**: run `npx wrangler whoami` or `npx vercel whoami`. Only if signed out, guide the owner through `npx wrangler login` or `npx vercel login` in their browser.
    - **Secrets**: upload each missing secret via `npx wrangler secret put <KEY>` or `npx vercel env add <KEY>`—never print secret values in chat or commit them to Git.
-   - **Custom domain & SEO hygiene**:
+   - **Custom domain**:
      - On Cloudflare production domains, configure `"custom_domain": true`, set `"workers_dev": false` and `"preview_urls": false` so duplicate preview hostnames are not indexed, and add a `301` redirect from `www.` to apex (or vice versa).
      - On Vercel, attach the domain in Project Settings, apply the exact DNS records shown, and verify Preview vs Production environment variables separately.
 
-5. **Deploy & verify live readback**
+5. **Deploy and verify the live site**
+   - Build the approved candidate for its target environment. For a static production build, pass the confirmed origin to `prepare-site.mjs --site-url` and deploy the prepared directory. For a rendered app, use the production metadata and route configuration from [the SEO guide](references/basic-seo.md).
    - Execute the approved deploy command and record the returned deployment/version ID and rollback reference.
    - Re-run `node scripts/check-preview.mjs https://<your-domain> <INNER_ROUTE> "<EXPECTED_TEXT>" <ASSET_PATH>` against the live HTTPS URL.
-   - Confirm HTTP `200` on home and inner routes, `www` redirect, `robots.txt`/`sitemap.xml` (or `noindex` on previews), and test one real user action (plus database/auth if enabled).
+   - Run `scripts/check-seo.mjs` on the homepage and a representative public inner route. Pass `--site-url` only for production. Confirm redirects and one real user action, including authentication or database access when enabled.
 
 ## Non-negotiable safety invariants
 
@@ -61,4 +63,4 @@ Reuse the owner's existing host, account and project when already configured. Ot
 - [ ] Local build, inner-route check (`check-preview.mjs`), and asset MIME types passed before remote upload.
 - [ ] Owner explicitly confirmed the target host, environment, secrets, and domain.
 - [ ] Deployment succeeded with version/deployment ID recorded for rollback.
-- [ ] Live HTTPS readback confirmed `200` on home + inner route, real CSS/JS MIME types, clean `www` redirect, and working core workflow.
+- [ ] Live HTTPS readback confirmed the page and assets, the expected indexing settings, and the core workflow.

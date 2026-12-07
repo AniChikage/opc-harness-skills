@@ -1,5 +1,7 @@
 # Take one inner route from a build to a preview
 
+For a first launch, follow [the preview and production SEO guide](basic-seo.md) after identifying the build output. It shows how to prepare a `noindex` preview and add basic SEO when the owner confirms the public origin.
+
 Open the [completed handoff / 路由验收成品](../examples/finished/preview-handoff.html) to see a real mobile screenshot when a pricing URL falls back to the homepage, and the corrected result. Run `node examples/print-shop/replay.mjs` from the downloaded Skill for a Node-only replay of both HTTP checks.
 
 Start the project's preview, then run the included checker from the Skill folder using its actual origin, inner page, one phrase specific to that page, and an asset from its HTML. Node.js 18+ supplies fetch.

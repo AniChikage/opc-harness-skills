@@ -82,6 +82,7 @@ async function main() {
   const port = Number(portText);
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('Choose an available local port.');
   const server = http.createServer(async (req, res) => {
+    res.setHeader('X-Robots-Tag', 'noindex');
     try {
       if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405).end(); return; }
       const asset = await resolveAsset(root, new URL(req.url, 'http://localhost').pathname);

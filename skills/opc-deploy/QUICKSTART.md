@@ -10,7 +10,7 @@ Check the pricing route and its stylesheet before and after a routing fix. 两�
 
 ## Project tools / 项目联调工具
 
-Use the site’s package manager. 先用包内 `scripts/check-preview.mjs` 检查自己的内页和资源，参数见 `references/first-run.md`。
+Use the site’s package manager. 先用 `scripts/check-preview.mjs` 检查自己的内页和资源。静态站可用 `scripts/prepare-site.mjs` 生成预览或正式产物，再用 `scripts/check-seo.mjs` 回读。预览默认 `noindex`，正式站使用确认过的 HTTPS 域名。[Preview and SEO / 预览与基础 SEO](references/basic-seo.md)
 
 - Cloudflare · Restore the project’s Wrangler dependency or add `npm install -D wrangler` for an npm project. Check `npx wrangler --version`. 见 `references/cloudflare.md`。
 - Vercel · Git-connected preview or, for terminal deployment, `npx vercel --version`. 见 `references/vercel.md`。
@@ -18,7 +18,11 @@ Use the site’s package manager. 先用包内 `scripts/check-preview.mjs` 检�
 
 ## Use with your agent / 交给你的 Agent
 
-Keep the entire folder together. You can use the standalone tool in the unzipped directory. For your agent, open [the installer](https://opc-harness.com/skills/deploy/install.md) to preserve local edits on a repeat install.
+Install the Skill into the project for your usual coding agent.
+
+```sh
+npx skills add AniChikage/opc-harness-skills --skill opc-deploy
+```
 
 > Use opc-deploy to recommend Vercel or Cloudflare for my project, show me a preview and check the public URL after I approve.
 

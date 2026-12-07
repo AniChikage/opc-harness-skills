@@ -26,7 +26,9 @@ Start at [template/index.html](template/index.html) and look for controls such a
 
 ## Stack & porting to Next.js, Astro or React
 
-The bundled `template/` folder is a zero-dependency native HTML/CSS/JS static site with no backend lock-in. You can deploy it directly as static assets (Cloudflare Workers/Pages or Vercel) or port it cleanly into an existing framework app:
+The bundled `template/` folder is a zero-dependency native HTML/CSS/JS static site with no backend lock-in. For launch, use the `opc-deploy` Skill to prepare a preview and publish the site with basic SEO on the confirmed domain. Install it with `npx skills add AniChikage/opc-harness-skills --skill opc-deploy`.
+
+To adapt the template to a framework:
 - **Next.js App Router / React**: copy the CSS custom properties and responsive rules from [design-dna.md](design-dna.md) and the linked stylesheets into `app/globals.css`, convert the section structure in `template/index.html` into Server/Client components, and move interactive handlers from the bundled JS into a `"use client"` component.
 - **Astro**: place the CSS and fonts in `public/` or `src/styles/`, wrap the sections in a shared `Layout.astro`, and keep interactive browser controls in a lightweight client script or island.
 

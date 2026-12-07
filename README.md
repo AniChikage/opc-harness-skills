@@ -1,8 +1,20 @@
 # OPC Harness Skills
 
-Ten free agent skills for building and launching small websites with Codex or Claude Code. Start with a working resource directory, portfolio, storefront, or discussion board. Each website skill includes editable HTML, CSS, JavaScript, and a local preview.
+Ten free Agent Skills for building and launching small web apps with Codex, Claude Code, Pi, and other agents supported by the [Skills installer](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Start with your existing app or an editable website template.
 
 [opc-harness.com](https://opc-harness.com) · [中文说明](README.zh-CN.md)
+
+## Get your app online
+
+```sh
+npx skills add AniChikage/opc-harness-skills --skill opc-deploy
+```
+
+Open the project in your agent to start the launch.
+
+> Use opc-deploy to get this app online. Show me the local preview first, then help me confirm the hosting target and public domain.
+
+The Skill covers local checks, Cloudflare or Vercel deployment, and a check of the live site. Previews use `noindex`. After you confirm the production HTTPS origin, it prepares page titles, descriptions, canonical URLs, crawl rules, and a sitemap for public pages. The [first launch guide](skills/opc-deploy/references/first-run.md) includes a runnable example.
 
 ## Try Atlas
 
@@ -42,7 +54,7 @@ Open the local URL printed in the terminal. Save a resource, reload, then turn o
 
 | Launch skill | Try the included example |
 | --- | --- |
-| [Website deployment](skills/opc-deploy/) | Catch a preview that returns HTTP 200 with the wrong page or stylesheet. Run `node examples/print-shop/replay.mjs` from the skill folder. |
+| [Website deployment](skills/opc-deploy/) | Prepare a preview, publish with basic SEO, and check the live pages and assets. |
 | [Merchant policy review](skills/opc-legal-compliance/) | Compare published pages with confirmed merchant terms. Run `python3 scripts/review.py` from the skill folder to generate a Markdown report. |
 
 To install another skill, replace `opc-atlas` in the command above with its directory name. For manual installation, copy the whole skill folder into your project’s `.agents/skills/` (Codex) or `.claude/skills/` (Claude Code). Each folder includes a bilingual quick start.
